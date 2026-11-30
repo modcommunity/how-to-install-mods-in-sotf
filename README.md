@@ -34,6 +34,7 @@ For our examples we'll install [BepInExPack IL2CPP](https://thunderstore.io/c/so
     * [Installing BepInEx](#installing-bepinex)
     * [Installing A BepInEx Mod](#installing-a-bepinex-mod)
     * [Installing RedLoader](#installing-redloader)
+    * [Installing With The GameSpice App](#installing-with-the-gamespice-app)
 * [Checking If Your Mods Loaded](#checking-if-your-mods-loaded)
 * [Uninstalling Mods](#uninstalling-mods)
 * [Troubleshooting](#troubleshooting)
@@ -281,6 +282,41 @@ RedLoader works the same way, just with different folders.
 4. RedLoader mods then go in `_RedLoader\Mods`.
 
 Mods from [sotf-mods.com](https://sotf-mods.com/) have an **Install with Red Manager** button on their pages that does this for you, assuming RedLoader is already installed.
+
+### Installing With The GameSpice App
+[**GameSpice**](https://gamespice.net) is our **open source** gaming platform for games, mods, servers and addons, and the [GameSpice App](https://gamespice.net/app) is its desktop home. Its source is on [GitHub](https://github.com/gamespice-platform/app) under GPL-3.0.
+
+**WARNING** - The GameSpice App is **experimental and only partially tested**. Sons Of The Forest is in its supported list, but none of the per-game mod deployments are verified yet. Use it alongside the tools above rather than instead of them, and keep the backup from earlier in this guide.
+
+Install it:
+
+* **Linux**: `curl -fsSL https://gamespice.net/install.sh | sh` (no root needed).
+* **Windows**: `setup.exe` or `setup.msi` from the [releases page](https://github.com/gamespice-platform/app/releases). The portable build does not register the launcher or the `gs://` link handler.
+* **macOS**: the `.dmg` from the same releases page.
+
+Mods for this game are BepInEx `.dll` plugins (see [Two Mod Loaders, And Why It Matters](#two-mod-loaders-and-why-it-matters)). The app deploys them into `BepInEx\plugins` but **does not install BepInEx for you**, so install it first with the Thunderstore Mod Manager or by hand. RedLoader mods are not covered by the app's rules.
+
+1. Download the plugin from [Thunderstore](https://thunderstore.io/c/sons-of-the-forest/) or [Nexus Mods](https://www.nexusmods.com/sonsoftheforest) in your browser. The app does not download from either site itself.
+2. Open the app, add **Sons Of The Forest** and point it at the game folder, the one with `BepInEx` inside it.
+3. **Import** the archive by dragging it onto the app window or using the import dialog. It becomes a "local mod" and is deployed into `BepInEx\plugins`.
+
+![Importing a mod archive in the GameSpice App](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-sotf/main/images/gamespice-import-mod.webp)
+
+4. Enable, disable and reorder your imported mods from the mods list.
+
+![Imported mods in the GameSpice App](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-sotf/main/images/gamespice-local-mods.webp)
+
+5. Use a **sandbox** (a named mod set with its own load order and deploy method) to keep, say, a vanilla-friendly set apart from a mod menu set. Switching does not re-download anything.
+
+![Sandboxes in the GameSpice App](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-sotf/main/images/gamespice-sandboxes.webp)
+
+6. Already using the Thunderstore Mod Manager or Vortex? The app can **adopt** mods already in your game folder and read other managers' libraries, so you do not start from scratch.
+
+![Adopting existing mods in the GameSpice App](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-sotf/main/images/gamespice-adopt.webp)
+
+7. Launch the game. Check the console as described in [Checking If Your Mods Loaded](#checking-if-your-mods-loaded).
+
+Do not let two managers write to `BepInEx\plugins` at once. If something deploys to the wrong folder, [report it](https://github.com/gamespice-platform/app/issues). That is the most useful feedback the project can get right now.
 
 ## Checking If Your Mods Loaded
 Launch the game (through **Modded** if you're using the Thunderstore Mod Manager) and watch the console window BepInEx opens alongside it.
